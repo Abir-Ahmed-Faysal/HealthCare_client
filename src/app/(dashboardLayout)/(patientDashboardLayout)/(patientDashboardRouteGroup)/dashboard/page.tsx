@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PatientDashboardLayout = () => {
+const PatientDashboardPage = () => {
     return (
         <div>
             patient dashboard
@@ -8,4 +8,4 @@ const PatientDashboardLayout = () => {
     );
 };
 
-export default PatientDashboardLayout;
+export default PatientDashboardPage;

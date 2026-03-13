@@ -1,11 +1,11 @@
 import React from 'react';
 
-const PaymentPage = () => {
+const Home = () => {
     return (
         <div>
-            PaymentPage
+            This is Home page
         </div>
     );
 };
 
-export default PaymentPage;
+export default Home;
