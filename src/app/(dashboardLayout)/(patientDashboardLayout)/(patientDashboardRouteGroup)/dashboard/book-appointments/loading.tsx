@@ -1,4 +1,4 @@
-export default function Loading() {
+export default function BookAppointmentLoading() {
   // Or a custom loading skeleton component
-  return <p>Loading...</p>
+  return <p>BookAppointmentLoading...</p>
 }

@@ -1,4 +1,4 @@
-export default function Loading() {
+export default function MYPrescriptionLoading() {
   // Or a custom loading skeleton component
-  return <p>Loading...</p>
+  return <p>MYPrescriptionLoading...</p>
 }

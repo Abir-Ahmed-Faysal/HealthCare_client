@@ -1,4 +1,4 @@
-export default function Loading() {
+export default function ResetLoading() {
   // Or a custom loading skeleton component
-  return <p>Loading...</p>
+  return <p>ResetLoading...</p>
 }
