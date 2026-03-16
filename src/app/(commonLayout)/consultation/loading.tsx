@@ -1,4 +1,4 @@
-export default function ConsultationLoading() {
+export default function DoctorLoading() {
   // Or a custom loading skeleton component
-  return <p>ConsultationLoading...</p>
+  return <p>DoctorLoading...</p>
 }

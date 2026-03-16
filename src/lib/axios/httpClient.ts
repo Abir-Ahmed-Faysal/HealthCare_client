@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { ApiResponse } from "@/Types/api.types";
 import axios from "axios";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -8,13 +9,15 @@ if (!API_BASE_URL) {
 }
 
 // single axios instance
-const axiosInstance = axios.create({
-  baseURL: API_BASE_URL,
-  timeout: 30000,
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
+const axiosInstance = () => {
+  return axios.create({
+    baseURL: API_BASE_URL,
+    timeout: 30000,
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
+};
 
 export interface ApiRequestOptions {
   params?: Record<string, unknown>;
@@ -22,12 +25,14 @@ export interface ApiRequestOptions {
 }
 
 // GET
-const httpGet = async <T>(
+const httpGet = async <TData>(
   endpoint: string,
   options?: ApiRequestOptions
-): Promise<T> => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance.get<T>(endpoint, {
+    const instance = axiosInstance();
+
+    const response = await instance.get<ApiResponse<TData>>(endpoint, {
       params: options?.params,
       headers: options?.headers,
     });
@@ -40,13 +45,15 @@ const httpGet = async <T>(
 };
 
 // POST
-const httpPost = async <T>(
+const httpPost = async <TData>(
   endpoint: string,
   data?: unknown,
   options?: ApiRequestOptions
-): Promise<T> => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance.post<T>(endpoint, data, {
+    const instance = axiosInstance();
+
+    const response = await instance.post<ApiResponse<TData>>(endpoint, data, {
       params: options?.params,
       headers: options?.headers,
     });
@@ -59,13 +66,15 @@ const httpPost = async <T>(
 };
 
 // PUT
-const httpPut = async <T>(
+const httpPut = async <TData>(
   endpoint: string,
   data?: unknown,
   options?: ApiRequestOptions
-): Promise<T> => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance.put<T>(endpoint, data, {
+    const instance = axiosInstance();
+
+    const response = await instance.put<ApiResponse<TData>>(endpoint, data, {
       params: options?.params,
       headers: options?.headers,
     });
@@ -78,12 +87,14 @@ const httpPut = async <T>(
 };
 
 // DELETE
-const httpDelete = async <T>(
+const httpDelete = async <TData>(
   endpoint: string,
   options?: ApiRequestOptions
-): Promise<T> => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance.delete<T>(endpoint, {
+    const instance = axiosInstance();
+
+    const response = await instance.delete<ApiResponse<TData>>(endpoint, {
       params: options?.params,
       headers: options?.headers,
     });
@@ -96,13 +107,15 @@ const httpDelete = async <T>(
 };
 
 // PATCH
-const httpPatch = async <T>(
+const httpPatch = async <TData>(
   endpoint: string,
   data?: unknown,
   options?: ApiRequestOptions
-): Promise<T> => {
+): Promise<ApiResponse<TData>> => {
   try {
-    const response = await axiosInstance.patch<T>(endpoint, data, {
+    const instance = axiosInstance();
+
+    const response = await instance.patch<ApiResponse<TData>>(endpoint, data, {
       params: options?.params,
       headers: options?.headers,
     });
